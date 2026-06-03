@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tardettivinhos.com.br/sitemap.xml
