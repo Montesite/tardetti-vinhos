@@ -599,42 +599,133 @@ nav ul li a.active::after { width: 100%; }
 /* ============ FOOTER ============ */
 .footer {
   background: var(--text-dark);
-  padding: 52px 0;
 }
 
-.footer-inner {
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.4fr;
+  gap: 52px;
+  padding: 64px 0 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-brand {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 18px;
-  text-align: center;
 }
 
-.footer-inner img {
-  height: 72px;
+.footer-brand img {
+  height: 60px;
   width: auto;
   opacity: 0.95;
 }
 
-.footer-inner > p {
-  color: rgba(255,255,255,0.5);
-  font-size: 0.82rem;
+.footer-tagline {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  max-width: 320px;
 }
 
-.footer-links {
+.footer-socials {
   display: flex;
-  gap: 28px;
+  gap: 12px;
+  margin-top: 4px;
 }
 
-.footer-links a {
+.footer-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,160,82,0.3);
   color: rgba(196,160,82,0.75);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+
+.footer-socials a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(196,160,82,0.08);
+}
+
+.footer-col-title {
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.footer-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-nav a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.88rem;
   transition: color 0.2s;
 }
-.footer-links a:hover { color: var(--accent); }
+
+.footer-nav a:hover { color: var(--accent); }
+
+.footer-contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.footer-contact-list svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: rgba(196,160,82,0.6);
+}
+
+.footer-contact-list a {
+  color: rgba(255,255,255,0.5);
+  transition: color 0.2s;
+}
+
+.footer-contact-list a:hover { color: var(--accent); }
+
+.footer-bottom {
+  padding: 20px 0;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom-inner p {
+  color: rgba(255,255,255,0.3);
+  font-size: 0.78rem;
+}
+
+.footer-bottom-right {
+  text-align: right;
+}
 
 /* ============ WHATSAPP FLOAT ============ */
 .whatsapp-float {
@@ -979,8 +1070,10 @@ nav ul li a.active::after { width: 100%; }
   .stat-num        { font-size: 2.2rem; }
 
   /* Footer */
-  .footer-links { flex-wrap: wrap; justify-content: center; gap: 16px 28px; }
-  .footer       { padding: 40px 0; }
+  .footer-main          { grid-template-columns: 1fr 1fr; gap: 36px; padding: 48px 0 36px; }
+  .footer-brand         { grid-column: 1 / -1; }
+  .footer-tagline       { max-width: 100%; }
+  .footer-bottom-inner  { flex-direction: column; align-items: center; text-align: center; }
 }
 
 /* ── 480px: Mobile pequeno ── */
@@ -1040,7 +1133,8 @@ nav ul li a.active::after { width: 100%; }
   .about-logo-img { width: 110px; }
 
   .section > .container > h2 { font-size: 1.55rem; }
-  .footer-inner > p { font-size: 0.75rem; }
+  .footer-main { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 24px; }
+  .footer-brand { grid-column: auto; }
 }
 
 /* ── iOS Safari: background-attachment fixed não funciona ── */
